@@ -6,8 +6,6 @@ By Surfin Cowboy Modding.
 
 **Use only that link.** The green "Code" button and the "Source code" files on the release page do not work as a mod.
 
-The link starts working with the first public release. Until then the mod is in testing.
-
 ## What it does
 
 Take a baling contract with a round baler, a square baler or a forage wagon, whichever you own. The base game only lets you use the exact bale shape the contract asks for.
