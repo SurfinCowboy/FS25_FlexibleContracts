@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+    One more set for plowing contracts on large fields, with Beretta_HD's Fendt Mole. Loaded by
+    scripts/FlexibleContractsPlow.lua, only when the mod FS25_Fendt_Mole is installed, and with
+    that mod's folder as the place where "vario1000.xml" is looked for.
+-->
+<missionVehicles>
+    <mission type="plowMission">
+        <!-- 18.3 m, pulls with 99 kN: about 900 hp at 24 km/h (15 mph) -->
+        <group size="large">
+            <vehicle filename="vario1000.xml">
+                <configuration name="motor" id="6"/>            <!-- The Mole 4000hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/summersMfg/superChisel/superChisel.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+    </mission>
+</missionVehicles>

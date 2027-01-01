@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+    Extra machine sets for plowing contracts: a cultivator that Store Options turns into a plow.
+    Loaded by scripts/FlexibleContractsPlow.lua, only when Store Options is installed.
+
+    size             small, medium or large field
+    soToolType plow  Store Options' "Tool type" option. Every set needs it on its tool: a normal
+                     cultivator can't finish a plowing contract.
+    Only add a set at the END of its size: a contract saves the number of its set.
+-->
+<missionVehicles>
+    <mission type="plowMission">
+        <!-- 4.0 m, needs 150 hp -->
+        <group size="small">
+            <vehicle filename="$data/vehicles/fendt/vario500/vario500.xml">
+                <configuration name="motor" id="4"/>            <!-- 171 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/amazone/cenio4000/cenio4000.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+            <vehicle filename="$data/vehicles/agco/weight1100/weight1100.xml"/>
+        </group>
+
+        <!-- 7.5 m, needs 440 hp -->
+        <group size="medium">
+            <vehicle filename="$data/vehicles/johnDeere/series8RX/series8RX.xml">
+                <configuration name="motor" id="4"/>            <!-- 458 hp -->
+                <configuration name="attacherJoint" id="2"/>    <!-- front weight -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/horsch/tiger8MT/tiger8MT.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!-- 18.3 m, needs 630 hp -->
+        <group size="large">
+            <vehicle filename="$data/vehicles/caseIH/quadtrac715/quadtrac715.xml">
+                <configuration name="motor" id="2"/>            <!-- 853 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/summersMfg/superChisel/superChisel.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!--
+            Lighter to pull, so they keep a higher working speed. The numbers are the power the
+            pull alone takes at 24 km/h (15 mph); the Superchisel above takes about 900 hp.
+        -->
+
+        <!-- 4.0 m, 128 hp -->
+        <group size="small">
+            <vehicle filename="$data/vehicles/fendt/vario700/vario700.xml">
+                <configuration name="motor" id="3"/>            <!-- 243 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/johnDeere/cultivator980/cultivator980.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!-- 10.5 m, 292 hp -->
+        <group size="medium">
+            <vehicle filename="$data/vehicles/fendt/vario1000/vario1000.xml">
+                <configuration name="motor" id="4"/>            <!-- 517 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/farmet/softer11/softer11.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!-- 18.4 m, 565 hp -->
+        <group size="large">
+            <vehicle filename="$data/vehicles/johnDeere/series9RX830/series9RX830.xml">
+                <configuration name="motor" id="3"/>            <!-- 913 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/bednar/swifterdiscXEmega/swifterdiscXEmega.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!-- 15.2 m, 383 hp -->
+        <group size="large">
+            <vehicle filename="$data/vehicles/claas/xerion12/xerion12.xml">
+                <configuration name="motor" id="2"/>            <!-- 653 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/summersMfg/samurai/samurai.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+
+        <!-- 14.3 m, 456 hp -->
+        <group size="large">
+            <vehicle filename="$data/vehicles/fendt/mt1100/mt1100.xml">
+                <configuration name="motor" id="4"/>            <!-- 673 hp -->
+            </vehicle>
+            <vehicle filename="$data/vehicles/vaderstad/nzExtreme1425/nzExtreme1425.xml">
+                <configuration name="soToolType" id="plow"/>
+            </vehicle>
+        </group>
+    </mission>
+</missionVehicles>

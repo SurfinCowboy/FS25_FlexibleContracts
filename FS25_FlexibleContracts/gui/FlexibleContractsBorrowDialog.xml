@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Options for the machines a contract lends you (scripts/FlexibleContractsBorrowWindow.lua).
+     Built only from the base game's own dialog parts and profiles.
+     The first row is the machine. The five rows under it are filled in from the script, top down,
+     with what that machine offers; "Save this setup" is always the last one in use. -->
+<GUI onOpen="onOpen" onClose="onClose">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="900px 800px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddleSmall"/>
+        <ThreePartBitmap profile="fs25_dialogBgTopSmall"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+            <Text profile="fs25_dialogTitle" id="titleText" text="Borrowed machines" position="0px -30px"/>
+
+            <RoundCorner profile="fcBorrowRow" position="0px -80px">
+                <Text profile="fcBorrowRowTitle" text="Machine"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="machineOption" onClick="onClickMachine" focusInit="onOpen"/>
+            </RoundCorner>
+            <RoundCorner profile="fcBorrowRow" id="row1" position="0px -150px">
+                <Text profile="fcBorrowRowTitle" id="rowTitle1"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="rowOption1" onClick="onClickRow"/>
+            </RoundCorner>
+            <RoundCorner profile="fcBorrowRow" id="row2" position="0px -214px">
+                <Text profile="fcBorrowRowTitle" id="rowTitle2"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="rowOption2" onClick="onClickRow"/>
+            </RoundCorner>
+            <RoundCorner profile="fcBorrowRow" id="row3" position="0px -278px">
+                <Text profile="fcBorrowRowTitle" id="rowTitle3"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="rowOption3" onClick="onClickRow"/>
+            </RoundCorner>
+            <RoundCorner profile="fcBorrowRow" id="row4" position="0px -342px">
+                <Text profile="fcBorrowRowTitle" id="rowTitle4"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="rowOption4" onClick="onClickRow"/>
+            </RoundCorner>
+            <RoundCorner profile="fcBorrowRow" id="row5" position="0px -406px">
+                <Text profile="fcBorrowRowTitle" id="rowTitle5"/>
+                <MultiTextOption profile="fcBorrowRowOption" id="rowOption5" onClick="onClickRow"/>
+            </RoundCorner>
+
+            <RoundCorner profile="fcBorrowInfoBox" position="0px -480px">
+                <Text profile="fcBorrowCostText" id="costText" position="20px -14px"/>
+                <Text profile="fcBorrowInfoText" id="infoText1" position="20px -56px"/>
+                <Text profile="fcBorrowInfoText" id="infoText2" position="20px -86px"/>
+                <Text profile="fcBorrowInfoText" id="infoText3" position="20px -116px"/>
+            </RoundCorner>
+        </GuiElement>
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
+            <Button profile="buttonBack" id="backButton" onClick="onClickCancel" text="$l10n_button_back"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonOK" id="okButton" onClick="onClickOk" text="Borrow"/>
+        </BoxLayout>
+    </GuiElement>
+
+    <GUIProfiles>
+        <Profile name="fcBorrowRow" extends="fs25_shopMoneyBoxBg" with="anchorTopCenter">
+            <size value="820px 58px"/>
+            <color value="0.008 0.008 0.008 0.5"/>
+            <cornerSize value="0.25"/>
+        </Profile>
+        <Profile name="fcBorrowRowTitle" extends="fs25_textDefault" with="anchorMiddleLeft">
+            <size value="280px 26px"/>
+            <position value="20px 0px"/>
+            <textSize value="20px"/>
+            <textBold value="true"/>
+        </Profile>
+        <Profile name="fcBorrowOptionText" extends="fs25_multiTextOptionText">
+            <textSize value="19px"/>
+            <textUpperCase value="false"/>
+        </Profile>
+        <Profile name="fcBorrowRowOption" extends="fs25_multiTextOption" with="anchorMiddleRight">
+            <size value="490px 38px"/>
+            <position value="-14px 0px"/>
+            <focusOnHighlight value="true"/>
+            <defaultProfileText value="fcBorrowOptionText"/>
+        </Profile>
+        <Profile name="fcBorrowInfoBox" extends="fs25_shopMoneyBoxBg" with="anchorTopCenter">
+            <size value="820px 154px"/>
+            <color value="0.008 0.008 0.008 0.5"/>
+            <cornerSize value="0.1"/>
+        </Profile>
+        <Profile name="fcBorrowCostText" extends="fs25_textDefault" with="anchorTopLeft">
+            <size value="780px 30px"/>
+            <textSize value="24px"/>
+            <textBold value="true"/>
+        </Profile>
+        <Profile name="fcBorrowInfoText" extends="fs25_textDefault" with="anchorTopLeft">
+            <size value="780px 24px"/>
+            <textSize value="18px"/>
+            <textLayoutMode value="scrolling"/>
+        </Profile>
+    </GUIProfiles>
+</GUI>

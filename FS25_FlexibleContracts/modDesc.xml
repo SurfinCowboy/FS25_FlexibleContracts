@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="117">
+    <author>Surfin Cowboy Modding</author>
+    <version>1.10.0.0</version>
+
+    <title>
+        <en>Flexible Contracts</en>
+    </title>
+
+    <description>
+        <en><![CDATA[Take a baling contract with a round baler, a square baler or a forage wagon, whichever you own. The base game only lets you use the exact bale shape the contract asks for. This mod also makes contract bales yours, so you can load and sell them, and has more options for other contracts.
+
+WHAT IT DOES
+- Baling contracts accept round balers, square balers, forage wagons and windrowers. Always on.
+- Contract bales belong to your farm as soon as they are made. In the base game they belong to nobody, so autoload trailers refuse them and you can't sell them. Works for baling and wrapping contracts, and the bales stay yours after you collect the money. On by default.
+- A contract you have finished but not collected keeps its field open after you save and reload. On by default.
+
+OPTIONS (all off until you turn them on)
+- Work a finished field: keep working after the contract reaches 100%, until you collect.
+- Contract payout: 100% (no change) to 500%, or Deactivated.
+- Harvest: keep the straw. Bale or pick up the straw on a harvest contract.
+- Harvest: allow swathing. Use a mower or swather on a harvest contract.
+- Mowing: keep the grass. Ted, rake, bale or load it.
+- Tedding: keep the hay. Rake, bale or load it.
+- Pick stones on plowing, cultivating and sowing contracts.
+- Cultivate again on a sowing contract, if you sowed the wrong crop.
+
+BORROWED MACHINES (needs the Store Options mod, 0.9.16.0 or newer)
+Press Borrow Items on a contract and a window opens where you set up the machines before they arrive: trailer size or tank capacity, a crop tank for a forage harvester, working width, working speed and usage. Only what a machine has in Store Options is shown.
+- On harvest and chaff contracts one big trailer can take the place of several of the same kind. "Fits the crop" picks the size for that field.
+- Every change adds a little to the lease cost. The window shows the cost before you borrow.
+- "Save this setup" remembers it for your farm, also for the next contract.
+- Plowing contracts can also lend a cultivator that works as a real plow, 4 m to 18 m wide by field size. The lighter ones are easier to pull fast.
+
+SETTINGS
+ESC, Settings, General, section "Flexible Contracts". If you use the ModSettingsHub mod, look under its ModHub tab instead. They are saved with your savegame.
+
+MULTIPLAYER
+Every player and the server need the same version. The host's or server's settings apply to everyone, and only the host or an admin can change them. Bales that belong to another farm are never touched.
+
+WITH BETTERCONTRACTS
+- Contract payout multiplies with its own Reward setting: 200% here and 150% there pays 300%.
+- Click a line in its list of machines to set them up. Continue brings you back to the list, OK borrows.
+- If its Complete contract field option is on, that one is used and "Work a finished field" here is greyed out.
+
+FOUND A PROBLEM?
+Type fcInfo in the console before you close the game. It writes the state of your contracts to log.txt. fcWhy tells you why work is or isn't allowed where you stand.
+
+You can remove the mod at any time. Your contracts go back to the base game's rules.]]></en>
+    </description>
+
+    <iconFilename>icon_flexibleContracts.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/FlexibleContracts.lua"/>
+        <!-- Must load AFTER FlexibleContracts.lua: it reads WIDENING to build its rows. -->
+        <sourceFile filename="scripts/FlexibleContractsSettings.lua"/>
+        <!-- Must load AFTER FlexibleContracts.lua: it uses its log, settings file and schema. -->
+        <sourceFile filename="scripts/FlexibleContractsBorrow.lua"/>
+        <!-- These two add to FlexibleContractsBorrow.lua, in this order. -->
+        <sourceFile filename="scripts/FlexibleContractsBorrowNet.lua"/>
+        <sourceFile filename="scripts/FlexibleContractsBorrowWindow.lua"/>
+        <sourceFile filename="scripts/FlexibleContractsPlow.lua"/>
+    </extraSourceFiles>
+</modDesc>
